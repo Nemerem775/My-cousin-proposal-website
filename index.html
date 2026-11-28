@@ -63,7 +63,7 @@ footer{text-align:center;padding:35px 15px;color:#bda3ab;font-size:10px;letter-s
 <main>
 <section class="hero"><div class="reveal visible"><div class="eyebrow">A message from my heart to yours</div><h1>For you,<br><em>my Cousin.</em></h1><p>Some people arrive in our lives and make ordinary moments feel like scenes from a beautiful story. This little corner of the universe is just for you.</p><a class="cta" href="#memories">STEP INTO OUR LITTLE STORY <span>✦</span></a></div><div class="scrollhint">SCROLL GENTLY · THERE'S MORE</div></section>
 <section id="memories"><div class="section-head reveal"><div class="eyebrow">A face that makes the stars jealous</div><h2>Your kind of beautiful.</h2><p>A few snapshots, a thousand little things to admire. Every picture holds its own kind of magic.</p></div>
-<div class="gallery"><figure class="photo reveal"><img src="asset/portrait.jpg" alt="A favourite portrait"><figcaption>Elegance without even trying.</figcaption></figure><figure class="photo reveal"><img src="asset/memory-1.jpg" alt="A lovely memory"><figcaption>Beautiful in your own way.</figcaption></figure><figure class="photo reveal"><img src="asset/memory-2.jpg" alt="Another lovely memory"><figcaption>And that smile… unforgettable.</figcaption></figure></div></section>
+<div class="gallery"><figure class="photo reveal"><img src="assets/portrait.jpg" alt="A favourite portrait"><figcaption>Elegance without even trying.</figcaption></figure><figure class="photo reveal"><img src="assets/memory-1.jpg" alt="A lovely memory"><figcaption>Beautiful in your own way.</figcaption></figure><figure class="photo reveal"><img src="assets/memory-2.jpg" alt="Another lovely memory"><figcaption>And that smile… unforgettable.</figcaption></figure></div></section>
 <section><div class="section-head reveal"><div class="eyebrow">A few words I hope you keep</div><h2>A letter, just for you.</h2></div><div class="letter-wrap reveal"><div class="eyebrow">Dear My Cousin,</div><p>There are feelings that are difficult to fit into a text message, so I made you a whole little universe instead.</p><p>You have a way of making the world feel warmer simply by being in it. I admire your smile, your presence, and the little things that make you wonderfully you.</p><p>I don't want to rush a beautiful thing or put words in your heart. I only want to be honest about mine: you are special to me, and I'd love the chance to make more beautiful memories with you.</p><div class="signature">With all my heart ✦<br><span style="font-size:20px;font-style:normal;letter-spacing:.04em">Austin Victor Chinemerem</span></div></div></section>
 <section class="proposal" id="question"><div class="reveal"><div class="eyebrow">And now, the question beneath all these stars</div><h2>Somewhere in all my tomorrows…</h2><div class="question">would you let me choose you?</div><p style="color:var(--muted);font-size:13px;line-height:1.8;max-width:480px;margin:0 auto 28px">No pressure, no perfect answer required. I just wanted you to know how much you mean to me.</p><div class="actions"><button class="cta" id="yesBtn">YES, LET'S MAKE MEMORIES ❤️</button><button class="sound" id="laterBtn">I NEED A MOMENT ✨</button></div><div id="response" aria-live="polite"></div></div></section>
 </main>
@@ -75,17 +75,19 @@ footer{text-align:center;padding:35px 15px;color:#bda3ab;font-size:10px;letter-s
   <div class="gift-icon">✦ 🎁 ✦</div>
   <div class="eyebrow">A little surprise, just for you</div>
   <h2 id="giftTitle">You unlocked a gift!</h2>
-  <p>Your YES unlocked a gift. Here's your special gift token. Send this token to the person who made this little website, and your gift will be transferred to your bank account manually.</p>
+  <div class="gift-amount">₦5,000</div>
+  <p>Your YES unlocked a ₦5,000 gift. Here's your special gift token. Send this token to the person who made this little website, and your gift will be transferred to your bank account manually.</p>
   <div class="token-box" style="margin:22px auto;padding:16px;border:1px dashed #e8c88999;border-radius:12px;background:#120912">
     <div class="eyebrow" style="margin-bottom:8px">YOUR GIFT TOKEN</div>
-    <div id="giftToken" style="font-family:monospace;letter-spacing:.12em;font-size:clamp(17px,4vw,23px);color:#e8c889;overflow-wrap:anywhere">MYCOUSIN-HEART</div>
+    <div id="giftToken" style="font-family:monospace;letter-spacing:.12em;font-size:clamp(17px,4vw,23px);color:#e8c889;overflow-wrap:anywhere">MYCOUSIN-5000-HEART</div>
   </div>
   <div class="modal-actions">
     <button class="cta" type="button" id="copyToken">COPY MY GIFT TOKEN</button>
+    <a class="cta" id="whatsappRedeem" href="https://wa.me/2348122090298" target="_blank" rel="noopener">SEND TOKEN ON WHATSAPP 💬</a>
     <button class="sound" type="button" id="closeGift2">CLOSE</button>
   </div>
   <div class="status" id="tokenStatus" aria-live="polite"></div>
-  <p class="form-note">This is a gift voucher code.</p>
+  <p class="form-note">This is a gift voucher code, not an automatic bank payment. The sender will verify it and make the ₦5,000 transfer personally. Never share your bank PIN, password, card details or OTP.</p>
  </div>
 </div>
 <script>
@@ -105,6 +107,9 @@ let audioCtx=null,oscillators=[],soundOn=false;
 document.getElementById('soundBtn').addEventListener('click',async()=>{const btn=document.getElementById('soundBtn');if(!soundOn){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent='SOUND UNAVAILABLE';return}audioCtx=audioCtx||new AC();await audioCtx.resume();[110,164.81,220].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=i===0?.018:.009;o.connect(g).connect(audioCtx.destination);o.start();oscillators.push(o)});soundOn=true;btn.textContent='♫ SOUND ON'}else{oscillators.forEach(o=>o.stop());oscillators=[];soundOn=false;btn.textContent='♫ SOUND OFF'}});
 
 document.getElementById('closeGift2').addEventListener('click',()=>modal.classList.remove('open'));
+const whatsappNumber='2348122090298';
+const redeemMessage='Hello Austin! I said YES ❤️ I would like to redeem my ₦5,000 gift. My gift token is: '+document.getElementById('giftToken').textContent+'.';
+document.getElementById('whatsappRedeem').href='https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(redeemMessage);
 document.getElementById('copyToken').addEventListener('click',async()=>{
  const token=document.getElementById('giftToken').textContent;
  const status=document.getElementById('tokenStatus');
